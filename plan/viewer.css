@@ -26,9 +26,33 @@ button:disabled { opacity: .26; cursor: default }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 #presentation { display: grid; grid-template-rows: minmax(0,1fr) auto; height: 100vh; height: 100dvh }
 #stage { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-color: #565852 #111 }
-#visual { display: grid; place-items: center; width: 100%; height: 100%; grid-template: 100% / 100%; user-select: none; touch-action: pan-y pinch-zoom }
-#slide { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none }
-.reading #visual { height: auto; max-width: 900px; margin: auto; aspect-ratio: 16/9 }
+
+#visual, .preview { position:relative; overflow:hidden; background:#000 }
+#visual { height:100%; touch-action:pan-y pinch-zoom }
+.sheet {
+  position:absolute; width:1280px; height:720px; top:50%; left:50%; margin:-360px 0 0 -640px;
+  background:#030403; color:#f6f7f5; font:400 22px/1.26 Manrope,Arial,sans-serif;
+  text-align:left; font-variant-numeric:tabular-nums; user-select:text;
+}
+.sheet > * { position:absolute; margin:0 }
+.sheet > :is(h1,h2,p,a) { white-space:pre-line; overflow-wrap:normal }
+.sheet > a:hover { color:var(--lime)!important; text-decoration:underline }
+.sheet ::selection, #reader ::selection { background:var(--lime); color:#000 }
+.sheet .plot { font-size:22px; overflow:visible }
+.sheet table { table-layout:fixed; line-height:1.18; letter-spacing:-.012em }
+.sheet :is(th,td) { min-width:0; padding:2px 10px; vertical-align:middle; position:static; background:none; border-color:#30342e }
+.sheet thead th { height:1.94em; background:#141613; color:#c5c9c2; font-size:min(18px,.93em) }
+.sheet .sum { background:#19200f; color:var(--lime) }
+.sheet.s1,.sheet.s18,.sheet.s2,.sheet.s17,.sheet.s14 { background:radial-gradient(ellipse 52% 64% at 105% 119%,#839b26 0%,#28350c 35%,#030403 85%) }
+.sheet .brand { top:40px;left:54px;font-size:40px;letter-spacing:-.065em }
+.sheet .edition { top:55px;right:60px;font-size:20px;color:var(--muted) }
+.sheet .hero { top:204px;left:50px;font-weight:310;font-size:86px;letter-spacing:-.061em;line-height:1.03 }
+.sheet .term { top:397px;left:54px;color:var(--lime);font-weight:330;font-size:53px;letter-spacing:-.04em }
+.sheet .model { left:55px;bottom:47px;font-size:20px;color:var(--muted) }
+.sheet .giant { right:80px;top:118px;color:var(--lime);font-size:405px;font-weight:250;line-height:1.1;letter-spacing:-.092em;font-variant-numeric:normal }
+.sheet.s1::before { content:'';position:absolute;inset:119px 55px 110px;border-block:1px solid #474941 }
+.preview { pointer-events:none }
+
 #controls, .side, .center, .tool, #controls button, #close { display: flex; align-items: center }
 #controls {
   display: grid; position: relative; grid-template-columns: 1fr auto 1fr;
@@ -56,7 +80,7 @@ svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.6; fill: 
 @media (hover:hover) {
   #controls button:enabled:hover, .tool:hover, #close:hover { color: var(--lime); background: #1c1e19 }
   .jump:hover, .thumb:hover { color: var(--lime) }
-  .thumb:hover img { border-color: #898f80 }
+  .thumb:hover .preview { border-color: #898f80 }
 }
 .shrink, .full .expand { display: none }
 .full .shrink { display: block }
@@ -93,8 +117,8 @@ td.value { white-space: nowrap }
 #picker-title { font-size: clamp(24px,3vw,32px); font-weight: 350; letter-spacing: -.04em }
 #grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,255px),1fr)); gap: 26px 1.6vw; padding: 26px 0 50px; align-items: start }
 .thumb { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 9px; text-align: left; font-size: 14px; line-height: 1.35; scroll-margin-top: 80px }
-.thumb img { width: 100%; height: auto; aspect-ratio: 16/9; display: block; grid-column: 1/-1; border: 1px solid var(--line); background: #000 }
-.thumb[aria-current] img { border: 2px solid var(--lime) }
+.thumb .preview { width: 100%; height: auto; aspect-ratio: 16/9; display: block; grid-column: 1/-1; border: 1px solid var(--line); background: #000 }
+.thumb[aria-current] .preview { border: 2px solid var(--lime) }
 .thumb span:first-of-type, .thumb[aria-current] { color: var(--lime) }
 @media(max-width:740px) {
   :root { --bar: 54px }
@@ -119,3 +143,7 @@ td.value { white-space: nowrap }
   #controls { font-size: 12px }
   .full #controls { min-height: 44px }
 }
+#reader.cover { background:radial-gradient(ellipse at 98% 0%, #232c0e,transparent 58%) }
+#reader.cover::before { content:"iGaming"; display:block; margin:0 0 1.8em; padding-bottom:.6em; border-bottom:1px solid #52574b; font-size:1.44em; letter-spacing:-.06em; color:var(--lime) }
+#reader.cover h1 { font-size:clamp(34px,8.7vw,62px); letter-spacing:-.055em }
+#reader.cover .intro { margin-bottom:2em }

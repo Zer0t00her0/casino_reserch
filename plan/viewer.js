@@ -3,19 +3,45 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const stage = $('stage');
 const visual = $('visual');
-const slide = $('slide');
+const sheets = [...visual.querySelectorAll('.sheet')];
 const reader = $('reader');
 const picker = $('picker');
 const total = slides.length;
 const pad = n => String(n).padStart(2, '0');
-const src = n => 'slides/' + pad(n) + '.png';
+
 const portrait = matchMedia('(orientation:portrait) and (max-width:950px)');
 let current = 0;
 let reading = portrait.matches;
 let beforeFull;
 let idleTimer;
 let touch;
-let preload;
+function fitSheet(sheet, width, height) {
+  sheet.style.transform = 'scale(' + Math.min(width / 1280, height / 720) + ')';
+  if (!sheet.dataset.ready && sheet.offsetWidth) {
+    for (const text of sheet.querySelectorAll(':scope > [style]')) {
+      if (!text.matches('h1,h2,p,a')) continue;
+      const size = parseFloat(text.style.fontSize);
+      for (let z = size; z > size * .82 && (text.scrollHeight > text.clientHeight + 2 || text.scrollWidth > text.clientWidth + 2); z -= .5) {
+        text.style.fontSize = z - .5 + 'px';
+      }
+    }
+    sheet.dataset.ready = 'true';
+  }
+}
+function resizeSlide() {
+  if (!reading && current) fitSheet(sheets[current - 1], visual.clientWidth, visual.clientHeight);
+}
+const resize = new ResizeObserver(entries => {
+  for (const {target, contentRect} of entries) {
+    if (target === visual) resizeSlide();
+    else if (contentRect.width) fitSheet(target.firstElementChild, contentRect.width, contentRect.height);
+  }
+});
+resize.observe(visual);
+document.fonts.ready.then(() => {
+  sheets.forEach(s => delete s.dataset.ready);
+  resizeSlide();
+});
 
 function element(tag, text, className) {
   const el = document.createElement(tag);
@@ -49,6 +75,7 @@ function renderReader({title, blocks}) {
   const heading = element('h1', title);
   heading.id = 'slide-title';
   reader.replaceChildren(heading);
+  reader.classList.toggle("cover", current === 1);
   for (const [type, value] of blocks) {
     if (type === 'table') reader.append(makeTable(value, title));
     else if (type === 'pair' || type === 'link') {
@@ -72,6 +99,8 @@ function setReading(value) {
   reading = value;
   root.classList.toggle('reading', reading);
   reader.hidden = !reading;
+  visual.hidden = reading;
+  resizeSlide();
   $('text-toggle').setAttribute('aria-pressed', reading);
   if (reading) renderReader(slides[current - 1]);
   stage.scrollTop = 0;
@@ -87,15 +116,11 @@ function show(n) {
   $('next').disabled = current === total;
   $('progress').style.transform = 'scaleX(' + current / total + ')';
   $('status').textContent = 'Слайд ' + current + ' из ' + total + '. ' + content.title;
-  slide.alt = content.title;
-  slide.src = src(current);
+  sheets.forEach((s, i) => { s.hidden = i !== current - 1 });
+  resizeSlide();
   if (reading) renderReader(content);
   stage.scrollTop = 0;
-  if (current < total) {
-    preload = new Image();
-    preload.fetchPriority = 'low';
-    preload.src = src(current + 1);
-  }
+
 }
 function route() {
   if (picker.open) picker.close();
@@ -108,11 +133,14 @@ function overview() {
   if (!grid.children.length) {
     slides.forEach(({title}, i) => {
       const button = element('button', undefined, 'thumb');
-      const img = new Image(480, 270);
-      img.loading = 'lazy';
-      img.alt = '';
-      img.src = src(i + 1);
-      button.append(img, element('span', pad(i + 1)), element('span', title));
+      const preview = element('div', undefined, 'preview');
+      preview.setAttribute('aria-hidden', 'true');
+      preview.inert = true;
+      const copy = sheets[i].cloneNode(true);
+      copy.hidden = false;
+      preview.append(copy);
+      resize.observe(preview);
+      button.append(preview, element('span', pad(i + 1)), element('span', title));
       button.addEventListener('click', () => { picker.close(); show(i + 1) });
       grid.append(button);
     });
@@ -163,7 +191,7 @@ $('text-toggle').onclick = () => setReading(!reading);
 $('expand').onclick = toggleFull;
 $('total').textContent = total;
 picker.addEventListener('close', wake);
-slide.addEventListener('error', () => setReading(true));
+
 document.addEventListener('fullscreenchange', () => fullChanged(!!document.fullscreenElement));
 document.addEventListener('pointermove', wake, {passive: true});
 document.addEventListener('pointerdown', wake, {passive: true});
@@ -194,12 +222,12 @@ document.addEventListener('keydown', e => {
   }
   e.preventDefault();
 });
-visual.addEventListener('touchstart', e => {
-  touch = e.touches.length === 1 ? e.touches[0] : null;
+stage.addEventListener('touchstart', e => {
+  touch = !e.target.closest('.table') && e.touches.length === 1 ? e.touches[0] : null;
 }, {passive:true});
-visual.addEventListener('touchcancel', () => { touch = null });
-visual.addEventListener('touchend', e => {
-  if (!touch || e.touches.length || window.visualViewport?.scale > 1.02) return;
+stage.addEventListener('touchcancel', () => { touch = null });
+stage.addEventListener('touchend', e => {
+  if (!touch || !window.getSelection().isCollapsed || e.touches.length || window.visualViewport?.scale > 1.02) return;
   const dx = e.changedTouches[0].clientX - touch.clientX;
   const dy = e.changedTouches[0].clientY - touch.clientY;
   touch = null;
