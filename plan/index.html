@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Инвестиционный план онлайн-казино на 36 месяцев. Сравнение покупки актива и запуска на готовой платформе, бюджет, резерв и окупаемость.">
+  <title>iGaming · Инвестиционный план на 36 месяцев</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="slides.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <main id="presentation" aria-label="Инвестиционный план на 36 месяцев">
+    <section id="stage" aria-label="Показ слайдов">
+      <div id="visual">
+        <img id="slide" width="1920" height="1080" alt="iGaming. Инвестиционный план на 36 месяцев" draggable="false" fetchpriority="high">
+      </div>
+      <article id="reader" aria-labelledby="slide-title" hidden></article>
+      <p id="status" class="sr-only" role="status"></p>
+      <noscript><a href="slides/01.png">Открыть обложку</a> · Для показа всех слайдов включите JavaScript.</noscript>
+    </section>
+    <nav id="controls" aria-label="Управление презентацией">
+      <div class="side">
+        <a href="../" class="tool back" title="Все исследования" aria-label="Все исследования">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span>Все исследования</span>
+        </a>
+      </div>
+      <div class="center">
+        <button id="prev" aria-label="Предыдущий слайд" aria-keyshortcuts="ArrowLeft" title="Назад (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button id="overview" aria-haspopup="dialog" aria-controls="picker" title="Все слайды (G)" aria-keyshortcuts="g">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          <span><b id="index">01</b> <span class="slash">/</span> <span id="total">41</span></span>
+        </button>
+        <button id="next" aria-label="Следующий слайд" aria-keyshortcuts="ArrowRight" title="Вперёд (→)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="side end">
+        <button id="text-toggle" title="Текст слайда (T)" aria-label="Текст слайда" aria-pressed="false" aria-controls="reader" aria-keyshortcuts="t">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h18v3M12 4v16m-4 0h8"/></svg>
+          <span>Текст</span>
+        </button>
+        <button id="expand" title="На весь экран (F)" aria-label="На весь экран" aria-keyshortcuts="f">
+          <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          <svg class="shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></svg>
+        </button>
+      </div>
+      <div class="track" aria-hidden="true"><div id="progress"></div></div>
+    </nav>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <header><h2 id="picker-title">Все слайды</h2>
+      <button id="close" aria-label="Закрыть обзор" title="Закрыть (Esc)" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </header>
+    <div id="grid"></div>
+  </dialog>
+</body>
+</html>
