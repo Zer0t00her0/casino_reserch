@@ -46,7 +46,7 @@ button:disabled { opacity: .26; cursor: default }
 .sheet.s1,.sheet.s18,.sheet.s2,.sheet.s17,.sheet.s14 { background:radial-gradient(ellipse 52% 64% at 105% 119%,#839b26 0%,#28350c 35%,#030403 85%) }
 .sheet .brand { top:40px;left:54px;font-size:40px;letter-spacing:-.065em }
 .sheet .edition { top:55px;right:60px;font-size:20px;color:var(--muted) }
-.sheet .hero { top:204px;left:50px;font-weight:310;font-size:86px;letter-spacing:-.061em;line-height:1.03 }
+.sheet .hero { height:194px; top:204px;left:50px;font-weight:310;font-size:86px;letter-spacing:-.061em;line-height:1.03 }
 .sheet .term { top:397px;left:54px;color:var(--lime);font-weight:330;font-size:53px;letter-spacing:-.04em }
 .sheet .model { left:55px;bottom:47px;font-size:20px;color:var(--muted) }
 .sheet .giant { right:80px;top:118px;color:var(--lime);font-size:405px;font-weight:250;line-height:1.1;letter-spacing:-.092em;font-variant-numeric:normal }
@@ -64,7 +64,7 @@ button:disabled { opacity: .26; cursor: default }
   min-width: 44px; min-height: 44px; border-radius: 8px; gap: 9px;
   justify-content: center; padding: 0 10px;
 }
-svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round }
+nav svg, #close svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round }
 .center { gap: clamp(5px,1vw,18px) }
 .end { justify-content: flex-end; gap: 10px }
 #overview { font-size: 15px; font-variant-numeric: tabular-nums }
