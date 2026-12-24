@@ -43,14 +43,8 @@ button:disabled { opacity: .26; cursor: default }
 .sheet :is(th,td) { min-width:0; padding:2px 10px; vertical-align:middle; position:static; background:none; border-color:#30342e }
 .sheet thead th { height:1.94em; background:#141613; color:#c5c9c2; font-size:min(18px,.93em) }
 .sheet .sum { background:#19200f; color:var(--lime) }
-.sheet.s1,.sheet.s18,.sheet.s2,.sheet.s17,.sheet.s14 { background:radial-gradient(ellipse 52% 64% at 105% 119%,#839b26 0%,#28350c 35%,#030403 85%) }
-.sheet .brand { top:40px;left:54px;font-size:40px;letter-spacing:-.065em }
-.sheet .edition { top:55px;right:60px;font-size:20px;color:var(--muted) }
-.sheet .hero { height:194px; top:204px;left:50px;font-weight:310;font-size:86px;letter-spacing:-.061em;line-height:1.03 }
-.sheet .term { top:397px;left:54px;color:var(--lime);font-weight:330;font-size:53px;letter-spacing:-.04em }
-.sheet .model { left:55px;bottom:47px;font-size:20px;color:var(--muted) }
-.sheet .giant { right:80px;top:118px;color:var(--lime);font-size:405px;font-weight:250;line-height:1.1;letter-spacing:-.092em;font-variant-numeric:normal }
-.sheet.s1::before { content:'';position:absolute;inset:119px 55px 110px;border-block:1px solid #474941 }
+.sheet { background:#000;line-height:1.19 }
+.sheet > .art { background:center / cover no-repeat;pointer-events:none }
 .preview { pointer-events:none }
 
 #controls, .side, .center, .tool, #controls button, #close { display: flex; align-items: center }
